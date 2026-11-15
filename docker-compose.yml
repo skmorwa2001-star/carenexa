@@ -1,0 +1,50 @@
+# Production stack: HTTPS reverse proxy (Caddy) in front of the CareNexa app.
+# Configure secrets in a .env file next to this file (see .env.example).
+services:
+  app:
+    build: .
+    image: carenexa:latest
+    restart: unless-stopped
+    environment:
+      CARENEXA_SECRET: ${CARENEXA_SECRET:?Set CARENEXA_SECRET in .env}
+      CARENEXA_EMERGENCY_NUMBER: ${CARENEXA_EMERGENCY_NUMBER:-112}
+      CARENEXA_ENV: production
+    volumes:
+      - carenexa-data:/data
+    expose:
+      - "8000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - web
+
+  proxy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      CARENEXA_DOMAIN: ${CARENEXA_DOMAIN:?Set CARENEXA_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - web
+
+volumes:
+  carenexa-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  web:

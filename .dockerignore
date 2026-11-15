@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.db
+*.db-journal
+tests
+deploy
+scripts
+screenshots
+*.zip

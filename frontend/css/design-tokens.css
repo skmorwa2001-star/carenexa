@@ -1,0 +1,54 @@
+/* ============================================================
+   CareNexa Design Tokens
+   Clean, minimal healthcare portal palette
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+:root {
+  /* ── Backgrounds ─────────────────────────────────────────── */
+  --bg-page:           #faf8f2;
+  --bg-card:           #ffffff;
+
+  /* ── Borders ─────────────────────────────────────────────── */
+  --border-card:       #ddd2be;
+  --border-input:      #c5c0b8;
+
+  /* ── Primary (teal) ──────────────────────────────────────── */
+  --primary:           #11676b;
+  --primary-dark:      #0f5a4d;
+  --primary-light:     #e8f4f2;
+  --primary-border:    #9ecec8;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --text-heading:      #293241;
+  --text-body:         #303946;
+  --text-muted:        #5f6b7b;
+  --text-label:        #4a5564;
+
+  /* ── Semantic ────────────────────────────────────────────── */
+  --danger:            #b91c1c;
+  --danger-light:      #fef2f2;
+  --warning:           #b56a1a;
+  --warning-light:     #fdf3e3;
+  --warning-border:    #d4a165;
+
+  /* ── Divider ─────────────────────────────────────────────── */
+  --divider:           #e5ddcf;
+
+  /* ── Fonts ───────────────────────────────────────────────── */
+  --font-sans:         'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading:      'DM Sans', 'Inter', system-ui, sans-serif;
+
+  /* ── Border Radii ────────────────────────────────────────── */
+  --radius-sm:         6px;
+  --radius-md:         9px;
+  --radius-lg:         14px;
+  --radius-full:       9999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-card:       0 1px 3px rgba(0, 0, 0, 0.06);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --transition:        all 0.18s ease;
+}

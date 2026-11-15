@@ -1,0 +1,237 @@
+/* ============================================================
+   CareNexa Senior Accessibility Overrides
+   Applied when the senior/elderly mode is active.
+   Class `.senior-mode` on <body> or #app-root triggers these.
+   ============================================================ */
+
+/* ── Base font scale ─────────────────────────────────────── */
+body.senior-mode,
+.senior-mode body {
+  font-size: 18px;
+  transition: font-size 0.18s ease;
+}
+
+/* ── Headings ────────────────────────────────────────────── */
+.senior-mode h1 { font-size: 28px; }
+.senior-mode h2 { font-size: 22px; }
+.senior-mode h3 { font-size: 18px; }
+.senior-mode h4 { font-size: 17px; }
+
+/* ── Medication Rows ─────────────────────────────────────── */
+.senior-mode .med-row {
+  padding: 14px 18px;
+  font-size: 17px;
+  min-height: 54px;
+}
+
+.senior-mode .med-name {
+  font-size: 17px;
+}
+
+.senior-mode .med-time,
+.senior-mode .med-dose,
+.senior-mode .med-status {
+  font-size: 16px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.senior-mode .btn {
+  min-height: 52px;
+  font-size: 17px;
+  padding: 12px 22px;
+}
+
+.senior-mode .btn-sm {
+  min-height: 42px;
+  font-size: 15px;
+  padding: 10px 16px;
+}
+
+/* ── SOS Button ──────────────────────────────────────────── */
+.senior-mode .btn-sos-big {
+  font-size: 22px;
+  padding: 20px;
+  min-height: 72px;
+}
+
+/* ── Task Rows ───────────────────────────────────────────── */
+.senior-mode .task-row {
+  padding: 14px 0;
+  font-size: 17px;
+}
+
+.senior-mode .task-row.done-filled {
+  padding: 14px 18px;
+  font-size: 17px;
+  min-height: 54px;
+}
+
+.senior-mode .task-name,
+.senior-mode .task-status {
+  font-size: 17px;
+}
+
+/* ── Form Inputs ─────────────────────────────────────────── */
+.senior-mode .form-input-clean,
+.senior-mode .form-textarea-clean,
+.senior-mode .search-input {
+  font-size: 17px;
+  padding: 12px 16px;
+}
+
+.senior-mode .form-label-clean {
+  font-size: 15px;
+}
+
+.senior-mode select,
+.senior-mode input[type="text"],
+.senior-mode input[type="email"],
+.senior-mode input[type="password"],
+.senior-mode input[type="tel"],
+.senior-mode input[type="date"],
+.senior-mode textarea {
+  font-size: 17px;
+  padding: 12px 16px;
+  min-height: 52px;
+}
+
+/* ── Vitals ──────────────────────────────────────────────── */
+.senior-mode .vitals-row {
+  padding: 12px 0;
+  font-size: 17px;
+}
+
+.senior-mode .vitals-label {
+  flex: 0 0 200px;
+  font-size: 17px;
+}
+
+.senior-mode .vitals-value {
+  font-size: 18px;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.senior-mode .card {
+  padding: 22px 26px;
+}
+
+.senior-mode .card-title,
+.senior-mode .card h2 {
+  font-size: 20px;
+}
+
+/* ── Patient Cards ───────────────────────────────────────── */
+.senior-mode .patient-card {
+  padding: 20px 24px;
+}
+
+.senior-mode .patient-name {
+  font-size: 18px;
+}
+
+.senior-mode .patient-meta {
+  font-size: 16px;
+}
+
+/* ── Badges ──────────────────────────────────────────────── */
+.senior-mode .badge-status {
+  font-size: 15px;
+  padding: 6px 16px;
+}
+
+/* ── Alert Box ───────────────────────────────────────────── */
+.senior-mode .alert-box {
+  padding: 18px 20px;
+}
+
+.senior-mode .alert-box-title {
+  font-size: 16px;
+}
+
+.senior-mode .alert-box-body {
+  font-size: 16px;
+}
+
+.senior-mode .alert-box-time {
+  font-size: 14px;
+}
+
+/* ── Back Button ─────────────────────────────────────────── */
+.senior-mode .btn-back {
+  font-size: 16px;
+  padding: 10px 18px;
+  min-height: 46px;
+}
+
+/* ── SOS Card ────────────────────────────────────────────── */
+.senior-mode .sos-card-title {
+  font-size: 20px;
+}
+
+.senior-mode .sos-card-desc {
+  font-size: 16px;
+}
+
+.senior-mode .btn-call-112 {
+  font-size: 17px;
+  padding: 14px;
+  min-height: 56px;
+}
+
+/* ── Line height for readability ─────────────────────────── */
+.senior-mode {
+  line-height: 1.7;
+}
+
+.senior-mode p,
+.senior-mode li {
+  font-size: 17px;
+}
+
+/* ── Toast in senior mode ────────────────────────────────── */
+.senior-mode .toast {
+  font-size: 16px;
+  padding: 14px 20px;
+}
+
+/* ── Header in senior mode ───────────────────────────────── */
+.senior-mode .brand-text .brand-name {
+  font-size: 24px;
+}
+
+.senior-mode .brand-text .brand-tagline {
+  font-size: 14px;
+}
+
+.senior-mode .header-user-info {
+  font-size: 16px;
+}
+
+.senior-mode .btn-signout {
+  font-size: 16px;
+  padding: 8px 18px;
+  min-height: 44px;
+}
+
+/* ── Smooth transition on body size changes ──────────────── */
+.senior-mode * {
+  transition: font-size 0.18s ease,
+              padding 0.18s ease,
+              min-height 0.18s ease;
+}
+
+/* ── Responsive overrides for senior on mobile ───────────── */
+@media (max-width: 640px) {
+  .senior-mode .vitals-label {
+    flex: 0 0 140px;
+    font-size: 16px;
+  }
+
+  .senior-mode .vitals-value {
+    font-size: 17px;
+  }
+
+  .senior-mode .card {
+    padding: 18px 16px;
+  }
+}

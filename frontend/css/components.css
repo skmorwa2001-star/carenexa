@@ -1,0 +1,816 @@
+/* ============================================================
+   CareNexa Components
+   Cards, buttons, medicine rows, tasks, badges, alerts, modals…
+   ============================================================ */
+
+/* ── Card ────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px;
+}
+
+.card-title,
+.card h2 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 14px;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: -10px;
+  margin-bottom: 14px;
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: 16px 0;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  opacity: 0.88;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  opacity: 1;
+}
+
+.btn-outline {
+  background: #ffffff;
+  border: 1px solid var(--border-input);
+  color: var(--text-body);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #f5f2ee;
+}
+
+.btn-danger {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #991515;
+  border-color: #991515;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-body);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.btn-sm {
+  font-size: 13px;
+  padding: 5px 12px;
+}
+
+.btn-lg {
+  font-size: 16px;
+  padding: 12px 24px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ── Back Button ─────────────────────────────────────────── */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-body);
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn-back:hover {
+  background: #f5f2ee;
+  text-decoration: none;
+}
+
+/* ── Medicine / Medication Rows ──────────────────────────── */
+.med-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.med-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Taken / done state — filled teal */
+.med-row.taken {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.med-row.taken .med-status {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.med-row.taken .med-time,
+.med-row.taken .med-dose {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Pending / not-yet state — white outlined */
+.med-row.pending {
+  background: #ffffff;
+  border: 1px solid var(--border-input);
+  color: var(--text-body);
+}
+
+.med-row.pending .med-status {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.med-name {
+  font-weight: 500;
+  flex: 1;
+}
+
+.med-time {
+  font-size: 13px;
+  margin-right: 12px;
+}
+
+.med-dose {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-right: 10px;
+}
+
+/* ── Task List ───────────────────────────────────────────── */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.task-row:last-child {
+  border-bottom: none;
+}
+
+.task-name {
+  color: var(--text-body);
+  flex: 1;
+}
+
+.task-status.done {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.task-status.todo {
+  color: var(--text-muted);
+}
+
+/* Caregiver view: filled teal row variant */
+.task-row.done-filled {
+  background: var(--primary);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #ffffff;
+  border: none;
+  margin-bottom: 6px;
+}
+
+.task-row.done-filled .task-name,
+.task-row.done-filled .task-status {
+  color: #ffffff;
+}
+
+/* ── Status Badges ───────────────────────────────────────── */
+.badge-status {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid;
+  line-height: 1.4;
+}
+
+.badge-stable {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: transparent;
+}
+
+.badge-needs-review {
+  color: #b56a1a;
+  border-color: #b56a1a;
+  background: transparent;
+}
+
+.badge-needs-review.filled {
+  background: #fdf3e3;
+}
+
+.badge-info {
+  color: var(--primary);
+  border-color: var(--primary-border);
+  background: var(--primary-light);
+}
+
+.badge-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: transparent;
+}
+
+/* ── Alert Box ───────────────────────────────────────────── */
+.alert-box {
+  background: #fdf3e3;
+  border: 1.5px solid #c47a1a;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.alert-box-content {
+  flex: 1;
+}
+
+.alert-box-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c47a1a;
+  margin-bottom: 4px;
+}
+
+.alert-box-body {
+  font-size: 14px;
+  color: #3d2a0a;
+}
+
+.alert-box-time {
+  font-size: 12px;
+  color: #9a7040;
+  margin-top: 2px;
+}
+
+.alert-box-action {
+  flex-shrink: 0;
+}
+
+/* ── Patient Cards (Caregiver / Doctor Views) ────────────── */
+.patient-card {
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.patient-card:hover {
+  border-color: var(--primary);
+}
+
+.patient-card.needs-review {
+  background: #f5f0e4;
+  border-color: #c0a070;
+}
+
+.patient-name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.patient-meta {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ── SOS Section ─────────────────────────────────────────── */
+.sos-card {
+  border: 1.5px solid #dc2626;
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  background: #ffffff;
+}
+
+.sos-card-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: #dc2626;
+  margin-bottom: 6px;
+}
+
+.sos-card-desc {
+  font-size: 14px;
+  color: #6b6b6b;
+  margin-bottom: 16px;
+}
+
+.btn-sos-big {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-sos-big:hover {
+  background: #991515;
+}
+
+.btn-call-112 {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #ffffff;
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-call-112:hover {
+  background: #f5f2ee;
+}
+
+/* ── Vitals ──────────────────────────────────────────────── */
+.vitals-row {
+  display: flex;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 14px;
+}
+
+.vitals-row:last-child {
+  border-bottom: none;
+}
+
+.vitals-label {
+  color: var(--text-muted);
+  flex: 0 0 180px;
+}
+
+.vitals-value {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+/* ── Search Input ────────────────────────────────────────── */
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--text-heading);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--text-body);
+  background: #ffffff;
+  margin-bottom: 16px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Form Controls ───────────────────────────────────────── */
+.form-label-clean {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-label);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-textarea-clean {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #c5c0b8;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-body);
+  background: #ffffff;
+  min-height: 80px;
+  resize: vertical;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-textarea-clean:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(26, 120, 105, 0.1);
+}
+
+.form-input-clean {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1.5px solid #c5c0b8;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-body);
+  background: #ffffff;
+  outline: none;
+  transition: var(--transition);
+  margin-bottom: 12px;
+}
+
+.form-input-clean:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(26, 120, 105, 0.1);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+/* ── Toast Notifications ─────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: #1a1a1a;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.22s ease;
+  max-width: 320px;
+}
+
+.toast.success {
+  background: var(--primary);
+}
+
+.toast.warning {
+  background: #b56a1a;
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Modal ───────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeOverlay 0.18s ease;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  animation: slideModal 0.2s ease;
+}
+
+@keyframes slideModal {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 10px;
+}
+
+.modal-body {
+  font-size: 14px;
+  color: var(--text-body);
+  margin-bottom: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ── Section Divider ─────────────────────────────────────── */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: 20px 0;
+}
+
+/* ── Empty State ─────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.empty-state-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+/* ── Loading Spinner ─────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .card {
+    padding: 16px 16px;
+  }
+
+  .modal {
+    padding: 20px 18px;
+    border-radius: 10px;
+  }
+
+  .vitals-label {
+    flex: 0 0 130px;
+  }
+
+  .alert-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+}
+
+/* ── Senior dashboard reference layout ──────────────────── */
+.senior-dashboard {
+  font-size: 15px;
+}
+
+.senior-dashboard .card {
+  background: #ffffff;
+  border: 1.5px solid var(--border-card);
+  border-radius: 9px;
+  box-shadow: none;
+  padding: 14px 15px;
+  margin-bottom: 0;
+}
+
+.senior-dashboard .senior-greeting-card {
+  min-height: 160px;
+  margin-bottom: 14px;
+}
+
+.senior-dashboard .patient-name-heading {
+  font-size: 22px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.senior-dashboard .patient-meta-line {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.senior-dashboard .patient-greeting {
+  color: var(--text-heading);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.senior-dashboard-grid {
+  gap: 14px;
+  align-items: stretch;
+}
+
+.senior-dashboard-grid .card {
+  min-height: 288px;
+}
+
+.senior-dashboard .card-section-title {
+  color: var(--text-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.senior-dashboard .med-row {
+  min-height: 38px;
+  padding: 7px 13px;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.senior-dashboard .med-name,
+.senior-dashboard .med-status {
+  font-size: inherit;
+}
+
+.senior-dashboard .task-row {
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+.senior-dashboard .task-name,
+.senior-dashboard .task-status {
+  color: var(--text-body);
+  font-size: inherit;
+}
+
+.senior-dashboard .senior-activity-card {
+  min-height: 104px;
+  margin-top: 14px;
+}
+
+.senior-dashboard .activity-empty {
+  border-bottom: 1px solid var(--border-card);
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 8px 0;
+}
+
+.senior-dashboard > .alert-box {
+  margin-bottom: 14px;
+}
+
+.senior-mode .header-user-info {
+  font-size: 14px;
+}
+
+.senior-mode .btn-signout {
+  font-size: 14px;
+  min-height: 0;
+  padding: 6px 12px;
+}
+
+@media (max-width: 640px) {
+  .senior-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .senior-dashboard-grid .card {
+    min-height: 0;
+  }
+}

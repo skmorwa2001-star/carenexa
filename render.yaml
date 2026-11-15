@@ -1,0 +1,21 @@
+# Render Blueprint: one-click deployment of CareNexa for a hackathon demo.
+# Render builds the Dockerfile and provides HTTPS on a *.onrender.com address.
+services:
+  - type: web
+    name: carenexa
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: CARENEXA_SECRET
+        generateValue: true
+      - key: CARENEXA_ENV
+        value: hackathon
+      - key: CARENEXA_DEMO
+        value: "1"
+      - key: CARENEXA_AUTOSEED
+        value: "1"
+      - key: CARENEXA_EMERGENCY_NUMBER
+        value: "112"
+      - key: WEB_CONCURRENCY
+        value: "1"
