@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 import sqlite3
+from pathlib import Path
 
 from backend.app.main import app
 from backend.app.database import get_db, init_database
@@ -9,6 +10,8 @@ client = TestClient(app)
 
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_db():
+    db_file = Path(__file__).resolve().parents[1] / "data" / "carenexa.db"
+    db_file.unlink(missing_ok=True)
     init_database()
 
 def test_health_check():
@@ -17,6 +20,24 @@ def test_health_check():
     data = response.json()
     assert data["status"] == "healthy"
     assert "version" in data
+
+def test_production_database_is_not_seeded_with_demo_accounts(tmp_path, monkeypatch):
+    database_file = tmp_path / "production.db"
+    monkeypatch.setattr("backend.app.database.DB_FILE", database_file)
+    monkeypatch.setenv("CARENEXA_ENV", "production")
+
+    init_database()
+
+    conn = sqlite3.connect(database_file)
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+    finally:
+        conn.close()
+
+def test_production_demo_users_endpoint_is_disabled(monkeypatch):
+    monkeypatch.setenv("CARENEXA_ENV", "production")
+    response = client.get("/api/v1/auth/demo-users")
+    assert response.status_code == 404
 
 def test_demo_users_and_login():
     response = client.get("/api/v1/auth/demo-users")

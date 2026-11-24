@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+import os
 import sqlite3
 import uuid
 
@@ -56,6 +57,8 @@ def get_me(current_user: dict = Depends(get_current_user)):
 @router.get("/demo-users")
 def get_demo_users(db: sqlite3.Connection = Depends(get_db)):
     """Returns the pre-configured demo profiles for 1-click role testing."""
+    if os.getenv("CARENEXA_ENV", "development").lower() == "production":
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Demo accounts are unavailable.")
     rows = db.execute("""
         SELECT id, email, full_name, role, avatar_url, preferred_language, emergency_contact_name, blood_group
         FROM users
@@ -72,6 +75,8 @@ def get_demo_users(db: sqlite3.Connection = Depends(get_db)):
 @router.post("/demo-switch")
 def demo_switch(payload: DemoSwitchRequest, db: sqlite3.Connection = Depends(get_db)):
     """Generates an instant token for switching between Senior, Family, Caregiver, Doctor, Admin."""
+    if os.getenv("CARENEXA_ENV", "development").lower() == "production":
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Demo accounts are unavailable.")
     row = db.execute("SELECT * FROM users WHERE id = ? AND is_active = 1", (payload.user_id,)).fetchone()
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Demo user not found")

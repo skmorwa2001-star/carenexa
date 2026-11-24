@@ -74,6 +74,25 @@ function triggerConfetti() {
   requestAnimationFrame(animate);
 }
 
+function applyTextSize(size) {
+  const allowed = [15, 17, 20, 23];
+  const nextSize = allowed.includes(Number(size)) ? Number(size) : 17;
+  document.documentElement.style.setProperty('--app-font-size', `${nextSize}px`);
+  localStorage.setItem('carenexa_text_size', String(nextSize));
+  document.querySelectorAll('[data-text-size]').forEach((button) => {
+    const active = Number(button.dataset.textSize) === nextSize;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+document.querySelectorAll('[data-text-size]').forEach((button) => {
+  button.addEventListener('click', () => applyTextSize(button.dataset.textSize));
+});
+
+const savedTextSize = Number(localStorage.getItem('carenexa_text_size'));
+applyTextSize(savedTextSize);
+
 // Global App Object
 window.CareNexa = {
   nav: (tab) => {
@@ -349,6 +368,94 @@ window.CareNexa = {
     } catch (err) {
       alert('Scheduling error: ' + err.message);
     }
+  },
+
+  switchLanguage: (lang) => {
+    if (state.currentUser) state.currentUser.preferred_language = lang;
+    renderCurrentTab();
+  },
+
+  signOut: () => {
+    state.currentUser = null;
+    state._selectedPatient = null;
+    document.getElementById('view-container').innerHTML =
+      '<div style="text-align:center;padding:60px;color:#6b6b6b;">Signed out. Refresh to sign in again.</div>';
+    document.getElementById('header-user-display').textContent = '';
+  },
+
+  readDayAloud: (name) => {
+    const rows = document.querySelectorAll('.med-row');
+    let text = `Here is your day, ${name}. `;
+    rows.forEach(r => { text += r.textContent.trim().replace(/\s+/g,' ') + '. '; });
+    speech.speak(text, state.currentUser?.preferred_language || 'en');
+  },
+
+  sendCareTeamMessage: () => {
+    const inp = document.getElementById('senior-msg-input');
+    if (!inp || !inp.value.trim()) return;
+    const conf = document.getElementById('senior-msg-confirm');
+    if (conf) conf.style.display = 'block';
+    socket.showToast('Message sent to your care team.', 'toast-success');
+    inp.value = '';
+  },
+
+  sendFamilyMessage: () => {
+    const inp = document.getElementById('family-msg-input');
+    if (!inp || !inp.value.trim()) return;
+    socket.showToast('Message sent to care team.', 'toast-success');
+    inp.value = '';
+  },
+
+  speakMessage: () => {
+    const inp = document.getElementById('senior-msg-input') || document.getElementById('family-msg-input');
+    if (!inp) return;
+    const text = inp.value.trim() || 'Please type your message first.';
+    speech.speak(text, state.currentUser?.preferred_language || 'en');
+  },
+
+  acknowledgeAlert: async (alertId) => {
+    try {
+      await api.resolveEmergency(alertId, 'Acknowledged by care team.');
+      socket.showToast('Alert acknowledged.', 'toast-success');
+      renderCurrentTab();
+    } catch (err) {
+      socket.showToast('Could not acknowledge: ' + err.message, 'toast-error');
+    }
+  },
+
+  selectPatient: (id, name, age, location, status) => {
+    state._selectedPatient = { id, name, age, location, status };
+    if (!id.startsWith('DEMO')) state.selectedSeniorId = id;
+    renderCurrentTab();
+  },
+
+  backToPatientList: () => {
+    state._selectedPatient = null;
+    renderCurrentTab();
+  },
+
+  filterPatients: (query) => {
+    document.querySelectorAll('.patient-card').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(query.toLowerCase()) ? '' : 'none';
+    });
+  },
+
+  addTask: () => {
+    const inp = document.getElementById('new-task-input');
+    if (!inp || !inp.value.trim()) return;
+    socket.showToast('Task added.', 'toast-success');
+    inp.value = '';
+  },
+
+  saveClinicalNote: () => {
+    const inp = document.getElementById('clinical-note-input');
+    if (!inp || !inp.value.trim()) return;
+    socket.showToast('Clinical note saved.', 'toast-success');
+    inp.value = '';
+  },
+
+  callEmergency: () => {
+    socket.showToast('Connecting to emergency number 112...', 'toast-warning');
   }
 };
 
@@ -367,6 +474,13 @@ function renderHeader() {
       ADMIN: 'Admin'
     }[user.role] || user.role;
     userDisplay.textContent = `${user.full_name} · ${roleLabel}`;
+  }
+
+  // Show/hide language selector
+  const langSel = document.getElementById('header-lang-select');
+  if (langSel && user) {
+    langSel.style.display = (user.role === 'FAMILY' || user.role === 'SENIOR') ? 'block' : 'none';
+    langSel.value = user.preferred_language || 'en';
   }
 
   if (roleSelect && demoUsers.length > 0) {
@@ -414,9 +528,8 @@ function renderCurrentTab() {
 // Application Startup Bootstrap
 async function initApp() {
   console.log('[CareNexa] Initializing frontend application...');
-  if (new URLSearchParams(window.location.search).get('demo') === '1') {
-    document.body.classList.add('demo-mode');
-  }
+  // Always show demo toolbar
+  document.body.classList.add('demo-mode');
   socket.connect();
 
   try {

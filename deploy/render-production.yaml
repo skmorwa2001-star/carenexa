@@ -1,0 +1,22 @@
+# Render Blueprint for production (paid plan, persistent disk, no demo accounts).
+# To use: copy this file over render.yaml at the repository root, then Apply the Blueprint.
+services:
+  - type: web
+    name: carenexa
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    disk:
+      name: carenexa-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: CARENEXA_SECRET
+        generateValue: true
+      - key: CARENEXA_ENV
+        value: production
+      - key: CARENEXA_EMERGENCY_NUMBER
+        value: "112"
+      - key: WEB_CONCURRENCY
+        value: "1"

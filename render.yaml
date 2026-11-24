@@ -5,15 +5,13 @@ services:
     name: carenexa
     runtime: docker
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /api/health
+    healthCheckPath: /api/v1/health
     envVars:
       - key: CARENEXA_SECRET
         generateValue: true
       - key: CARENEXA_ENV
         value: hackathon
       - key: CARENEXA_DEMO
-        value: "1"
-      - key: CARENEXA_AUTOSEED
         value: "1"
       - key: CARENEXA_EMERGENCY_NUMBER
         value: "112"

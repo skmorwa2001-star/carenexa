@@ -1,14 +1,21 @@
+# Keep the image small: only backend/app, backend/requirements.txt and frontend/ are copied.
 .git
 .github
 .env
 .env.*
 **/__pycache__
 **/*.pyc
-.pytest_cache
-*.db
-*.db-journal
-tests
-deploy
+**/.pytest_cache
+**/*.db
+**/*.db-journal
+backend/tests
+backend/requirements-dev.txt
+docs
+deploy/Caddyfile
+deploy/render-production.yaml
 scripts
+backups
 screenshots
+*-screens
+final-screenshots
 *.zip

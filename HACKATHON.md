@@ -13,7 +13,7 @@ Do not use it with real patient information.
 
 ## Check before submitting
 
-- `https://<your-url>/api/health` returns `{"status":"ok"}`.
+- `https://<your-url>/api/v1/health` returns a healthy status.
 - The sign-in page shows the four demo buttons.
 - Senior demo: raise SOS. Family demo: the alert appears and can be acknowledged.
 - Switch the language to Hindi or Spanish.

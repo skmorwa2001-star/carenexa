@@ -17,6 +17,12 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # Needed only so the entrypoint can fix volume ownership and switch to the app user.
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID
     read_only: true
     tmpfs:
       - /tmp

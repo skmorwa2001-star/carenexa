@@ -814,3 +814,371 @@
     min-height: 0;
   }
 }
+
+/* ── Missing utility classes used by dashboard.js ───────── */
+
+/* Footer inner wrapper */
+.footer-inner {
+  max-width: 718px;
+  margin: 0 auto;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  width: 100%;
+}
+
+/* Section title inside a card (bold label above a list) */
+.card-section-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.4;
+}
+
+/* Patient name in greeting / patient card heading */
+.patient-name-heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+/* Patient meta line (age · location) */
+.patient-meta-line {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Good morning greeting in senior view */
+.patient-greeting {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-top: 10px;
+}
+
+/* "Read my day aloud" small button inside medicines header */
+.btn-read-aloud {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-body);
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-read-aloud:hover {
+  background: #f5f2ee;
+}
+
+/* Demo toolbar labels */
+.demo-label {
+  font-weight: 700;
+  color: #555;
+  font-size: 12px;
+}
+
+.demo-select {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+
+.demo-btn {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+
+/* Vitals list wrapper */
+.vitals-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Toast class variants matching socket.js */
+.toast-success { background: var(--primary) !important; }
+.toast-warning  { background: #b56a1a !important; }
+.toast-error    { background: var(--danger) !important; }
+.toast-emergency { background: #991b1b !important; border-left: 4px solid #f87171; }
+
+/* Modal close button generic */
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+  line-height: 1;
+}
+
+/* Make modal-overlay use display:none toggle correctly */
+.modal-overlay {
+  display: none !important;
+}
+.modal-overlay.open {
+  display: flex !important;
+}
+
+/* Modernized dashboard presentation */
+.card {
+  border-color: #e3e8e6;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(31, 66, 63, 0.055);
+}
+
+.card-title,
+.card h2,
+.card-section-title {
+  letter-spacing: -0.01em;
+}
+
+.senior-dashboard {
+  display: grid;
+  gap: 16px;
+}
+
+.senior-dashboard .senior-greeting-card {
+  min-height: 170px;
+  background:
+    linear-gradient(125deg, rgba(17,103,107,0.96), rgba(32,139,137,0.88)),
+    #11676b;
+  border: 0;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  padding: 24px 28px;
+}
+
+.senior-dashboard .senior-greeting-card::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -65px;
+  bottom: -130px;
+  border: 28px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+
+.senior-dashboard .patient-name-heading,
+.senior-dashboard .patient-greeting,
+.senior-dashboard .patient-meta-line {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.senior-dashboard .patient-name-heading {
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.senior-dashboard .patient-meta-line {
+  opacity: 0.78;
+  margin-bottom: 24px;
+}
+
+.senior-dashboard .patient-greeting {
+  font-size: 22px;
+  margin: 0;
+}
+
+.senior-dashboard-grid {
+  gap: 16px;
+}
+
+.senior-dashboard-grid .card {
+  min-height: 250px;
+  padding: 20px 22px;
+}
+
+.senior-dashboard .card-section-title {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.senior-dashboard .senior-activity-card {
+  min-height: 120px;
+  margin-top: 0;
+  padding: 20px 22px;
+}
+
+.senior-dashboard .med-row {
+  min-height: 48px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+.senior-dashboard .task-row {
+  min-height: 48px;
+  padding: 9px 0;
+}
+
+.patient-card,
+.vital-card,
+.care-card {
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(31,66,63,0.055);
+}
+
+.btn,
+.btn-read-aloud,
+.btn-signout,
+.senior-mode-toggle {
+  transition: 160ms ease;
+}
+
+.btn-primary,
+.btn-secondary {
+  box-shadow: 0 3px 10px rgba(17,103,107,0.12);
+}
+
+.med-row,
+.task-row,
+.patient-card {
+  border-radius: 8px;
+}
+
+.modal {
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(20,45,43,0.24);
+}
+
+.toast-container {
+  bottom: 20px;
+  right: 20px;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 16px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .senior-dashboard {
+    gap: 12px;
+  }
+
+  .senior-dashboard .senior-greeting-card {
+    min-height: 150px;
+    padding: 20px;
+  }
+
+  .senior-dashboard .patient-name-heading {
+    font-size: 21px;
+  }
+
+  .senior-dashboard .patient-greeting {
+    font-size: 19px;
+  }
+
+  .senior-dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .senior-dashboard-grid .card {
+    min-height: 0;
+  }
+
+  .vitals-row {
+    gap: 8px;
+  }
+
+  .vitals-label {
+    flex: 0 0 48%;
+  }
+
+  .alert-box {
+    border-radius: 10px;
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .modal {
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+  }
+
+  .toast-container,
+  #toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .toast {
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+  }
+
+  .senior-dashboard .senior-greeting-card {
+    min-height: 142px;
+  }
+
+  .senior-dashboard-grid .card,
+  .senior-dashboard .senior-activity-card {
+    padding: 16px;
+  }
+
+  .med-row {
+    flex-wrap: wrap;
+  }
+
+  .med-dose,
+  .med-time {
+    margin-right: 8px;
+  }
+
+  .vitals-row {
+    align-items: flex-start;
+  }
+
+  .vitals-label {
+    flex-basis: 54%;
+  }
+}

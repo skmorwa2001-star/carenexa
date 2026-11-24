@@ -6,25 +6,26 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 BACKEND_DIR = BASE_DIR / "backend"
 FRONTEND_DIR = BASE_DIR / "frontend"
 DATA_DIR = BACKEND_DIR / "data"
-UPLOAD_DIR = BACKEND_DIR / "uploads"
-
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 # App Configuration
 APP_NAME = os.getenv("APP_NAME", "CareNexa")
-ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+ENVIRONMENT = os.getenv("CARENEXA_ENV", os.getenv("ENVIRONMENT", "development")).lower()
 PORT = int(os.getenv("PORT", "8000"))
 HOST = os.getenv("HOST", "0.0.0.0")
 DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1")
 
 # Security
-SECRET_KEY = os.getenv("SECRET_KEY", "carenexa-super-secret-jwt-key-change-in-production-2026")
+SECRET_KEY = os.getenv("CARENEXA_SECRET", os.getenv("SECRET_KEY", ""))
+if ENVIRONMENT == "production" and len(SECRET_KEY) < 32:
+    raise RuntimeError("CARENEXA_SECRET must contain at least 32 characters in production.")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
 
 # Database
-DB_FILE = DATA_DIR / "carenexa.db"
+DB_FILE = Path(os.getenv("CARENEXA_DB", str(DATA_DIR / "carenexa.db")))
+DB_FILE.parent.mkdir(parents=True, exist_ok=True)
+UPLOAD_DIR = Path(os.getenv("CARENEXA_UPLOAD_DIR", str(DB_FILE.parent / "uploads")))
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DB_FILE}")
 
 # Safety & Healthcare Rules

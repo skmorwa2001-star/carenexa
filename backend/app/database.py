@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from typing import Generator, List, Dict, Any, Optional
 from contextlib import contextmanager
@@ -56,5 +57,5 @@ def init_database():
             conn.commit()
             print("[CareNexa] Schema migration 001_initial_schema executed.")
         
-        # Seed realistic data if users table is empty
-        seed_database(conn)
+        if os.getenv("CARENEXA_ENV", "development").lower() != "production":
+            seed_database(conn)
