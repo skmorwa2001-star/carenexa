@@ -61,7 +61,7 @@ $env:CARENEXA_SECRET = "test-secret-at-least-32-characters-long"
 python -m pytest -q
 ```
 
-The pytest fixture **deletes and recreates** `backend/data/carenexa.db`. Back up local data before running the suite.
+The pytest suite uses an isolated temporary database and does not modify local application data.
 
 The broader workflow verification script also changes database records and writes simulated email files. Point it at a disposable database:
 

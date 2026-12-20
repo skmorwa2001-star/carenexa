@@ -1,17 +1,17 @@
 import pytest
 from fastapi.testclient import TestClient
 import sqlite3
-from pathlib import Path
 
 from backend.app.main import app
-from backend.app.database import get_db, init_database
+from backend.app.database import init_database
 
 client = TestClient(app)
 
-@pytest.fixture(scope="session", autouse=True)
-def setup_test_db():
-    db_file = Path(__file__).resolve().parents[1] / "data" / "carenexa.db"
-    db_file.unlink(missing_ok=True)
+@pytest.fixture(autouse=True)
+def setup_test_db(tmp_path, monkeypatch):
+    db_file = tmp_path / "carenexa.db"
+    monkeypatch.setattr("backend.app.database.DB_FILE", db_file)
+    monkeypatch.setenv("CARENEXA_ENV", "development")
     init_database()
 
 def test_health_check():

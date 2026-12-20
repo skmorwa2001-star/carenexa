@@ -31,7 +31,7 @@ Do not use it with real patient information.
 3. Family (Sarah): show the active alert and acknowledge it.
 4. Caretaker (Priya): tick off a medicine and a task.
 5. Doctor (Dr. Patel): open the flagged patient, show vitals, and add a clinical note.
-6. Explain: passwords are hashed with bcrypt, sessions expire after 30 minutes, accounts lock after 5 failed attempts, and every role is enforced on the server.
+6. Explain: passwords are hashed with bcrypt and role permissions are enforced by the API. Login rate limiting and account lockout are not implemented, and access tokens last 24 hours by default. Use demo accounts only; never enter real patient information.
 
 ## Paid option
 
