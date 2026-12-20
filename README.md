@@ -93,7 +93,7 @@ Run the API tests from the repository root:
 python -m pytest -q
 ```
 
-> **Test data warning:** the current pytest fixture deletes and recreates `backend/data/carenexa.db`. Back up or move any local data you need to keep before running tests.
+> The pytest suite uses an isolated temporary database and does not modify local application data.
 
 ## Deploy to the cloud
 
